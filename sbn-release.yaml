@@ -9,7 +9,7 @@ spack:
   # Defines the compiler (gcc or llvm/clang) and version.
 
   - git: https://github.com/art-framework-suite/art-release-configs
-    tag: art-3.14.04
+    branch: main
     paths:
     - included_yaml/packages-art.yaml
     - included_yaml/specs-art.yaml
@@ -17,26 +17,26 @@ spack:
   # Packages defintions.
   # These are version and variant requirements for a package suite
   - git: https://github.com/LArSoft/larsoft-release-configs
-    tag: larsoft-10.32.00
+    tag: larsoft-11.00.00
     paths:
     - included_yaml/larsoft-packages.yaml
     - included_yaml/larsoft-specs.yaml
     - included_yaml/gcc-13-toolchain.yaml
 
   - git: https://github.com/NuSoftHEP/nusofthep-release-configs
-    tag: nusofthep-3.22.02
+    tag: nusofthep-3.24.00
     paths:
     - included_yaml/nusofthep-packages.yaml
     - included_yaml/nusofthep-specs.yaml
 
   - git: https://github.com/fnal-fife/fife-release-configs
-    tag: 2.8.0.4
+    branch: update-reqs
     paths:
     - included_yaml/fife_packages.yaml
     - included_yaml/fife_specs.yaml
 
   - git: https://github.com/SBNSoftware/sbn-release-configs
-    tag: sbn-10.32.00
+    tag: sbn-11.00.00
     paths:
     - included_yaml/sbn-packages.yaml
     - included_yaml/sbn-specs.yaml
@@ -53,7 +53,7 @@ spack:
     reuse:
       from:
       - type: environment
-        path: /cvmfs/larsoft.opensciencegrid.org/spack-fnal-v1.1.1/var/spack/environments/larsoft-v10_32_00-unified-cuda-python-3_11-gcc-13_4-trimmed-rc1
+        path: /cvmfs/larsoft.opensciencegrid.org/spack-fnal-v1.1.1/var/spack/environments/larsoft-v11_00_00-unified-cuda-python-3_11-trimmed-rc1
   view: false
   packages:
     all:
@@ -65,12 +65,12 @@ spack:
       variants:
       - generator=ninja
       - build_type=Release
-      - cxxstd=17
+      - cxxstd=20
       target:
       - x86_64_v3
-    #gcc:
-    #  require:
-    #  - target=x86_64_v3
+    gcc:
+      require:
+      - target=x86_64_v3
     python:
       require:
       - '@:3.11'
@@ -81,12 +81,11 @@ spack:
       require:
       - build_type=RelWithDebInfo
       - generator=ninja
-      - cxxstd=17
     grpc:
       require:
       - build_type=RelWithDebInfo
       - generator=ninja
-      - cxxstd=17
+      - "@:1.50.0"
     py-tensorflow:
       require:
       - +cuda
@@ -95,9 +94,6 @@ spack:
       require:
       - +cuda
       - cuda_arch=80
-    r-m-dd-config:
-      require:
-      - experiment=dune
     root:
       require:
       - +xrootd
