@@ -2,10 +2,10 @@ packages:
   # SBN packages
   sbnalg:
     require:
-    - "@=11.00.00"
+    - "@=11.01.00"
   sbnanaobj:
     require:
-    - "@=11.00.00"
+    - "@=11.01.00"
   sbndata:
     require:
     - "@=01.10"
@@ -14,10 +14,10 @@ packages:
     - "@=1.10.06.02"
   sbncode:
     require:
-    - "@=11.00.00"
+    - "@=11.01.00"
   sbnobj:
     require:
-    - "@=11.00.00"
+    - "@=11.01.00"
   py-srproxy:
     require:
     - "@=00.45"
