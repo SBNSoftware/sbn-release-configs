@@ -2,22 +2,22 @@ packages:
   # SBN packages
   sbnalg:
     require:
-    - "@=11.01.00"
+    - "@=10.14.02.10"
   sbnanaobj:
     require:
-    - "@=11.01.00"
+    - "@=10.14.02.10"
   sbndata:
     require:
-    - "@=01.10"
+    - "@=01.08"
   sbndaq-artdaq-core:
     require:
-    - "@=1.10.06.02"
+    - "@=1.10.06"
   sbncode:
     require:
-    - "@=11.01.00"
+    - "@=10.14.02.11"
   sbnobj:
     require:
-    - "@=11.01.00"
+    - "@=10.14.02.10"
   py-srproxy:
     require:
     - "@=00.45"
