@@ -5,7 +5,7 @@ spack:
 
   include:
     - art-release-configs/included_yaml/packages-art.yaml
-    - art-release-configs/included_yaml/specs-art.yaml
+    #- art-release-configs/included_yaml/specs-art.yaml
     - nusoft-release-configs/included_yaml/nusofthep-packages.yaml
     - nusoft-release-configs/included_yaml/nusofthep-specs.yaml
     - fife-release-configs/included_yaml/fife_packages.yaml
@@ -15,6 +15,23 @@ spack:
     - included_yaml/gcc-12-toolchain.yaml
     - included_yaml/sbn-specs.yaml
     - included_yaml/sbn-packages.yaml
+
+  definitions:
+# redefine specs_art to not have cetmodules %build_compiler
+    - specs_art:
+      - art %build_compiler
+      - art-root-io %build_compiler
+      - canvas %build_compiler
+      - canvas-root-io %build_compiler
+      - cetlib %build_compiler
+      - cetlib-except %build_compiler
+      - cetmodules
+      - critic %build_compiler
+      - fhicl-cpp %build_compiler
+      - gallery %build_compiler
+      - hep-concurrency %build_compiler
+      - ifdh-art %build_compiler
+      - messagefacility %build_compiler
 
   specs:
     #- $specs_art
@@ -39,7 +56,7 @@ spack:
       #- type: environment
       #  path: /cvmfs/sbn.opensciencegrid.org/spack-sbn-v1.1.1/var/spack/environments/sbncode-v10_26_00-rc2
       - type: environment
-        path: /cvmfs/larsoft.opensciencegrid.org/spack-fnal-v1.1.1/var/spack/environments/larsoft-v10_14_06_02-unified-cuda-python-3_11-trimmed-rc1
+        path: /cvmfs/larsoft.opensciencegrid.org/spack-fnal-v1.1.1/var/spack/environments/larsoft-v10_14_06_02-unified-cuda-python-3_11-trimmed-rc2
 
   view: false
   packages:
